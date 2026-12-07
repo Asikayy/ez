@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RF4 Autopilot V4 — Внешний автопилот для спиннинга и морского пилкинга</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-noise" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-1" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-2" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <a href="#" class="logo">
+        <span class="logo-badge">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M12 3v4M12 17v4M3 12h4M17 12h4"></path>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor"></circle>
+          </svg>
+        </span>
+        <span class="logo-text">RF4 Autopilot <span class="logo-ver">V4</span></span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#demo">Демо работы</a>
+        <a href="#safety">Безопасность</a>
+        <a href="#features">Возможности</a>
+        <a href="#how">Как начать</a>
+        <a href="#pricing">Ключи доступа</a>
+        <a href="#faq">Вопросы</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://t.me/script_rr4" target="_blank" rel="noopener noreferrer" class="btn btn-support btn-sm">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 2L11 13"></path>
+            <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+          </svg>
+          В поддержку
+        </a>
+        <button class="btn btn-secondary btn-sm" onclick="openDownloadModal()">Скачать</button>
+        <a href="#pricing" class="btn btn-primary btn-sm">Выбрать ключ</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="eyebrow">
+            <span class="dot pulse-dot"></span>
+            <span class="mono">BUILD V4.0</span>
+            <span class="eyebrow-sep">/</span>
+            Внешнее ПО без вмешательства в игру
+          </div>
+
+          <h1>Автопилот нового поколения для <span class="text-accent">RF4</span></h1>
+
+          <p class="hero-sub">
+            Работает как независимое Windows-приложение: считывает визуальные показатели с экрана игры и эмулирует действия игрока без доступа к файлам, памяти или сетевому трафику. В режиме спиннинга сам продаёт рыбу при заполнении садка и возвращается на точку.
+          </p>
+
+          <div class="hero-cta">
+            <button class="btn btn-primary btn-lg btn-shimmer" onclick="openDownloadModal()">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Скачать приложение
+            </button>
+            <a href="#pricing" class="btn btn-secondary btn-lg">Выбрать тариф</a>
+            <a href="https://t.me/script_rr4" target="_blank" rel="noopener noreferrer" class="btn btn-support btn-lg">В поддержку</a>
+          </div>
+
+          <div class="hero-meta">
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+              0% вмешательства в память
+            </span>
+            <span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+              Win 10/11 · 1920×1080
+            </span>
+            <span class="mono">F8 старт / F10 стоп</span>
+          </div>
+        </div>
+
+        <!-- Desktop App Preview -->
+        <div class="app-card reveal">
+          <div class="app-topbar">
+            <div class="app-brand">
+              <span class="app-led pulse-dot"></span>
+              <span class="app-title mono">RF4_AUTOPILOT_V4.EXE</span>
+            </div>
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+
+          <div class="mode-switch">
+            <button class="mode-btn active" id="btnModeActive" onclick="setPreviewMode('active')">Ключ активен</button>
+            <button class="mode-btn" id="btnModeLocked" onclick="setPreviewMode('locked')">Ввод ключа</button>
+          </div>
+
+          <div class="status-box" id="previewActive">
+            <div class="status-row">
+              <span class="status-pill ready"><span class="dot pulse-dot"></span> Готов к рыбалке</span>
+              <span class="status-timer mono">KEY: 10H · ACTIVE</span>
+            </div>
+
+            <!-- Animated Scan Bar -->
+            <div class="scan-widget">
+              <div class="scan-header mono">
+                <span>SCREEN OCR TELEMETRY</span>
+                <span class="scan-status">LIVE</span>
+              </div>
+              <div class="scan-track">
+                <div class="scan-beam"></div>
+              </div>
+            </div>
+
+            <div class="telemetry-strip mono">
+              <div class="telemetry-cell">
+                <span class="telemetry-label">MEMORY</span>
+                <span class="telemetry-val">NO ACCESS</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">INPUT</span>
+                <span class="telemetry-val accent">HUMAN EMUL</span>
+              </div>
+              <div class="telemetry-cell">
+                <span class="telemetry-label">DISPLAY</span>
+                <span class="telemetry-val">1920×1080</span>
+              </div>
+            </div>
+
+            <p class="status-desc">
+              Внешнее считывание экрана активно. Откройте окно игры и нажмите <strong>F8</strong> для запуска цикла.
+            </p>
+
+            <div class="preview-modes">
+              <div class="preview-mode-item">
+                <span class="preview-mode-name">Спиннинг</span>
+                <span class="preview-mode-tag accent">Автопродажа садка ✓</span>
+              </div>
+              <div class="preview-mode-item">
+                <span class="preview-mode-name">Морской пилкинг</span>
+                <span class="preview-mode-tag muted">Без автопродажи</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="status-box" id="previewLocked" style="display: none;">
+            <div class="status-row">
+              <span class="status-pill locked">Требуется ключ доступа</span>
+              <span class="status-timer mono">LICENSE · V4</span>
+            </div>
+            <p class="status-desc">
+              Введите приобретённый ключ активации, чтобы разблокировать режимы спиннинга и морского пилкинга.
+            </p>
+            <div class="key-demo-form">
+              <input type="text" class="key-demo-input mono" id="demoKeyInput" placeholder="RF4-XXXX-XXXX-XXXX" />
+              <button class="btn btn-primary btn-sm" onclick="activateDemoKey()">Активировать</button>
+            </div>
+          </div>
+
+          <div class="hotkeys-bar">
+            <div class="hotkey-item">
+              <span>Старт / Пауза</span>
+              <kbd class="mono">F8</kbd>
+            </div>
+            <div class="hotkey-item">
+              <span>Экстренный стоп</span>
+              <kbd class="mono">F10</kbd>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Demo Section -->
+    <section id="demo" class="demo-section">
+      <div class="container">
+        <div class="demo-head reveal">
+          <div class="section-head" style="margin-bottom: 0;">
+            <span class="section-kicker mono">LIVE FOOTAGE</span>
+            <h2>Автопилот в действии</h2>
+            <p>Реальная запись работы скрипта в игре: от заброса и проводки до вываживания и отправки улова в садок.</p>
+          </div>
+
+          <div class="demo-tabs" role="tablist" aria-label="Режимы демонстрации">
+            <button type="button" class="demo-tab active" data-demo="spinning" onclick="switchDemoMode('spinning')">
+              Спиннинг · Автопродажа
+            </button>
+            <button type="button" class="demo-tab" data-demo="pilking" onclick="switchDemoMode('pilking')">
+              Морской пилкинг
+            </button>
+          </div>
+        </div>
+
+        <div class="demo-shell reveal">
+          <div class="demo-topbar">
+            <div class="app-brand">
+              <span class="app-led pulse-dot"></span>
+              <span class="app-title mono" id="demoWindowTitle">CAPTURE · RF4_SPINNING_DEMO.MP4</span>
+            </div>
+            <div class="demo-topbar-right">
+              <span class="demo-res mono">1920×1080 · 30 FPS</span>
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-viewport" id="demoViewport">
+            <video
+              id="demoVideo"
+              class="demo-video"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="metadata"
+              poster="./assets/poster-spinning.jpg"
+            >
+              <source id="demoSourceMp4" src="./assets/demo-spinning.mp4" type="video/mp4" />
+              Ваш браузер не поддерживает воспроизведение видео.
+            </video>
+
+            <div class="demo-overlay-top">
+              <span class="demo-live-badge mono">
+                <span class="demo-live-dot"></span>
+                LIVE DEMO · АВТОПИЛОТ В РАБОТЕ
+              </span>
+            </div>
+
+            <div class="demo-overlay-bottom">
+              <div class="demo-caption" id="demoCaption">
+                Спиннинг: автоматический заброс, проводка, вываживание и продажа садка
+              </div>
+
+              <div class="demo-controls">
+                <button
+                  type="button"
+                  class="demo-ctrl-btn"
+                  id="demoMuteBtn"
+                  onclick="toggleDemoMute()"
+                  aria-label="Включить или выключить звук"
+                  title="Включить звук"
+                >
+                  <svg id="iconMuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <line x1="23" y1="9" x2="17" y2="15"></line>
+                    <line x1="17" y1="9" x2="23" y2="15"></line>
+                  </svg>
+                  <svg id="iconUnmuted" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                    <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                    <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                  </svg>
+                </button>
+
+                <button
+                  type="button"
+                  class="demo-ctrl-btn"
+                  onclick="toggleDemoFullscreen()"
+                  aria-label="На весь экран"
+                  title="На весь экран"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="15 3 21 3 21 9"></polyline>
+                    <polyline points="9 21 3 21 3 15"></polyline>
+                    <line x1="21" y1="3" x2="14" y2="10"></line>
+                    <line x1="3" y1="21" x2="10" y2="14"></line>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Safety Section -->
+    <section id="safety" class="safety-section">
+      <div class="container">
+        <div class="safety-panel reveal">
+          <div class="safety-header">
+            <span class="safety-badge">Безопасный принцип работы</span>
+            <h2>Ноль вмешательства в игру — только визуальное считывание экрана</h2>
+            <p>
+              RF4 Autopilot V4 работает полностью снаружи как обычное Windows-приложение. Программа «видит» интерфейс так же, как человек, и нажимает клавиши как обычный игрок.
+            </p>
+          </div>
+
+          <div class="safety-grid">
+            <div class="safety-item">
+              <div class="safety-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="M9 12l2 2 4-4"></path>
+                </svg>
+              </div>
+              <h3>Не трогает файлы и память</h3>
+              <p>Не модифицирует файлы клиента, не читает и не перезаписывает память процесса и не вмешивается в сетевой трафик игры.</p>
+            </div>
+
+            <div class="safety-item">
+              <div class="safety-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+              </div>
+              <h3>Экранная телеметрия</h3>
+              <p>В реальном времени считывает визуальные показатели интерфейса: нагрузку снасти, поклёвку, карточку улова и заполнение садка.</p>
+            </div>
+
+            <div class="safety-item">
+              <div class="safety-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="4" width="20" height="16" rx="2"></rect>
+                  <path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"></path>
+                </svg>
+              </div>
+              <h3>Эмуляция действий игрока</h3>
+              <p>Выполняет заброс, проводку, вываживание и переходы через стандартный ввод клавиатуры и мыши только при активном окне игры.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">CAPABILITIES</span>
+          <h2>Что умеет автопилот</h2>
+          <p>Автоматизирует рутинные циклы на воде, аккуратно вываживает рыбу любого веса и сам освобождает садок при спиннинговой ловле.</p>
+        </div>
+
+        <div class="features-grid">
+          <!-- Highlighted Auto-sell Feature -->
+          <div class="card card-autosell reveal">
+            <div class="card-autosell-top">
+              <div class="card-icon accent-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="23 4 23 10 17 10"></polyline>
+                  <polyline points="1 20 1 14 7 14"></polyline>
+                  <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+                </svg>
+              </div>
+              <span class="badge-inline">Только для спиннинга</span>
+            </div>
+            <h3>Автопродажа при заполнении садка и возврат на точку</h3>
+            <p>
+              Когда садок полностью заполняется, автопилот сам отправляется на базу к рыбному рынку, продаёт всю пойманную рыбу, затем автоматически возвращается обратно на исходную точку ловли и продолжает рыбалку без вашего участия.
+            </p>
+            <div class="mode-clarification">
+              <strong>Важно:</strong> автоматическая продажа улова и возврат на точку работают <strong>только в режиме классической спиннинговой ловли</strong>. В морском пилкинге эта функция не используется.
+            </div>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12c2-3 5-5 10-5s8 2 10 5c-2 3-5 5-10 5s-8-2-10-5z"></path>
+                <circle cx="15" cy="12" r="1.5" fill="currentColor"></circle>
+              </svg>
+            </div>
+            <h3>Спиннинг и морской пилкинг</h3>
+            <p>Поддерживает классическую спиннинговую проводку (с автопродажей садка) и работу в отвес при морском пилкинге (без автопродажи) с автоматическим перезабросом.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>Средняя и крупная рыба</h3>
+            <p>По визуальным индикаторам определяет поклёвку, контролирует вываживание и выбирает способ приёма: заводит среднюю рыбу в лодку или берёт крупный улов подсаком.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline>
+                <line x1="12" y1="22.08" x2="12" y2="12"></line>
+              </svg>
+            </div>
+            <h3>Автоматический садок</h3>
+            <p>После поимки подтверждает карточку улова, отправляет рыбу в садок и возвращает камеру в исходное положение перед следующим забросом.</p>
+          </div>
+
+          <div class="card reveal">
+            <div class="card-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <rect x="9" y="9" width="6" height="6"></rect>
+              </svg>
+            </div>
+            <h3>Полный контроль игрока</h3>
+            <p>Работает только при активном окне игры, мгновенно ставится на паузу при сворачивании и останавливается в любую секунду по клавишам F8 или F10.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- How it works -->
+    <section id="how">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">QUICK START</span>
+          <h2>Как начать пользоваться</h2>
+          <p>Запуск занимает пару минут и не требует установки модов или изменения файлов клиента.</p>
+        </div>
+
+        <div class="steps-grid">
+          <div class="step-card reveal">
+            <div class="step-num mono">01</div>
+            <h3>Скачайте программу</h3>
+            <p>Загрузите актуальную сборку RF4 Autopilot V4 на компьютер с Windows и запустите приложение.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-num mono">02</div>
+            <h3>Выберите ключ доступа</h3>
+            <p>Подберите подходящий пакет времени от 2 до 12 часов и оформите ключ в Telegram Stars.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-num mono">03</div>
+            <h3>Активируйте ключ</h3>
+            <p>Вставьте полученный ключ в окно программы — статус сразу переключится в режим готовности.</p>
+          </div>
+
+          <div class="step-card reveal">
+            <div class="step-num mono">04</div>
+            <h3>Запустите ловлю в игре</h3>
+            <p>Откройте RF4 в режиме 1920×1080, выберите нужный режим ловли и нажмите F8.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">ACCESS KEYS</span>
+          <h2>Тарифы и ключи доступа</h2>
+          <p>Доступны 6 фиксированных типов ключей в Telegram Stars. Чем больше часов в пакете, тем ниже стоимость часа.</p>
+        </div>
+
+        <div class="pricing-grid" id="pricingGrid"></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker mono">FAQ</span>
+          <h2>Частые вопросы</h2>
+          <p>Подробно о безопасности, принципе работы, автопродаже садка и требованиях к системе.</p>
+        </div>
+
+        <div class="faq-list reveal">
+          <details open>
+            <summary>Безопасно ли это? Вмешивается ли программа в файлы, память или трафик игры?</summary>
+            <p>Нет. RF4 Autopilot V4 работает исключительно как внешнее Windows-приложение: не изменяет файлы клиента, не читает и не модифицирует память процесса и не перехватывает сетевой трафик. Программа считывает только визуальные показатели интерфейса с экрана (экранную телеметрию) и эмулирует обычные нажатия клавиатуры и мыши, как человек.</p>
+          </details>
+
+          <details open>
+            <summary>Как работает автоматическая продажа рыбы при заполнении садка?</summary>
+            <p>Когда садок заполняется до предела, автопилот сам отправляется на базу (рыбный рынок), продаёт всю пойманную рыбу, затем автоматически возвращается на исходную точку ловли и продолжает рыбалку. <strong>Важное ограничение:</strong> автопродажа и возврат на точку работают <strong>только в режиме классической спиннинговой ловли</strong> — в морском пилкинге эта функция не используется.</p>
+          </details>
+
+          <details>
+            <summary>Какие режимы рыбалки поддерживаются в V4?</summary>
+            <p>Текущая версия поддерживает классическую спиннинговую ловлю (полный цикл ловли + автоматическая продажа при заполнении садка и возврат на точку) и морской пилкинг (полный цикл ловли от заброса до отправки улова в садок, без автопродажи).</p>
+          </details>
+
+          <details>
+            <summary>Какие системные требования нужны для работы?</summary>
+            <p>Windows 10 или Windows 11, а также окно игры Russian Fishing 4 в разрешении 1920×1080 (оконный или безрамочный режим) — это необходимо для точного визуального считывания показателей интерфейса с экрана.</p>
+          </details>
+
+          <details>
+            <summary>Как быстро остановить автопилот во время игры?</summary>
+            <p>Нажмите F8 для штатной остановки или F10 для экстренного сброса. Также программа автоматически ставится на паузу, если вы свернули игру или переключились на другое окно.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>RF4 Autopilot V4 — внешний автопилот для спиннинга и морского пилкинга без вмешательства в игру.</div>
+      <div class="footer-right">
+        <span class="mono">F8 (старт/стоп) · F10 (аварийный стоп)</span>
+        <a href="https://t.me/script_rr4" target="_blank" rel="noopener noreferrer" class="footer-support-link">В поддержку (Telegram)</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Support Button -->
+  <a href="https://t.me/script_rr4" target="_blank" rel="noopener noreferrer" class="floating-support" aria-label="В поддержку">
+    <span class="support-dot pulse-dot"></span>
+    В поддержку
+  </a>
+
+  <!-- Order Modal -->
+  <div class="modal-backdrop" id="orderModal" onclick="closeModalOnBackdrop(event, 'orderModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Оформление ключа доступа</h3>
+        <button class="modal-close" onclick="closeModal('orderModal')">×</button>
+      </div>
+
+      <div class="field-label">Выберите тип ключа (доступно 6 вариантов):</div>
+      <div class="chip-grid" id="modalChips"></div>
+
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Тариф</span>
+          <span id="summaryHours" class="mono">10 часов</span>
+        </div>
+        <div class="summary-line">
+          <span>Стоимость за 1 час</span>
+          <span id="summaryRate" class="mono">22.0 ⭐/ч</span>
+        </div>
+        <div class="summary-line">
+          <span>Выгода от базового тарифа</span>
+          <span id="summarySave" class="mono" style="color: #fb923c;">30 ⭐</span>
+        </div>
+        <div class="summary-line">
+          <span>Итого к оплате</span>
+          <span id="summaryTotal" class="mono">220 ⭐</span>
+        </div>
+      </div>
+
+      <label class="field-label" for="tgUsername">Ваш @username в Telegram (необязательно):</label>
+      <input type="text" id="tgUsername" class="field-input" placeholder="@username" />
+
+      <div class="modal-actions">
+        <button class="btn btn-primary" id="copyOrderBtn" onclick="copyOrderText()">1. Скопировать заявку на ключ</button>
+        <a href="https://t.me/script_rr4" target="_blank" rel="noopener noreferrer" class="btn btn-telegram" id="goToSellerBtn">
+          2. Перейти к продавцу в Telegram
+        </a>
+        <button class="btn btn-secondary" onclick="switchToDownload()">Скачать приложение</button>
+      </div>
+      <p class="modal-note" id="orderHint">Нажмите «Скопировать заявку на ключ», затем перейдите к продавцу в Telegram и вставьте текст в чат.</p>
+    </div>
+  </div>
+
+  <!-- Download Modal -->
+  <div class="modal-backdrop" id="downloadModal" onclick="closeModalOnBackdrop(event, 'downloadModal')">
+    <div class="modal">
+      <div class="modal-header">
+        <h3>Скачать RF4 Autopilot V4</h3>
+        <button class="modal-close" onclick="closeModal('downloadModal')">×</button>
+      </div>
+
+      <div class="summary-box">
+        <div class="summary-line">
+          <span>Сборка</span>
+          <span class="mono">RF4 Autopilot V4 (Win)</span>
+        </div>
+        <div class="summary-line">
+          <span>Принцип работы</span>
+          <span>Внешнее ПО (чтение экрана)</span>
+        </div>
+        <div class="summary-line">
+          <span>Режимы</span>
+          <span>Спиннинг (автопродажа) + Пилкинг</span>
+        </div>
+        <div class="summary-line">
+          <span>Разрешение экрана</span>
+          <span class="mono">1920×1080</span>
+        </div>
+      </div>
+
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 16px;">
+        Скачайте архив, распакуйте в любую папку, запустите <strong class="mono">RF4Autopilot.exe</strong> и введите приобретённый ключ активации.
+      </p>
+
+      <div class="modal-actions">
+        <a href="./RF4Autopilot_V4.zip" download="RF4Autopilot_V4.zip" id="downloadAppLink" class="btn btn-primary" onclick="handleDownloadClick()">
+          Скачать приложение (RF4Autopilot_V4.zip)
+        </a>
+        <a href="#pricing" class="btn btn-secondary" onclick="closeModal('downloadModal')">Выбрать ключ доступа</a>
+        <button class="btn btn-ghost" onclick="closeModal('downloadModal')">Закрыть</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
